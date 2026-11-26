@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e3a5f">
+    <title>የተሻለ ኪዳን ዋስ አለማቀፍ ቤተክርስቲያን</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Ethiopic"', 'sans-serif'],
+                        serif: ['"Noto Serif Ethiopic"', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f5fa',
+                            100: '#dce7f3',
+                            700: '#274c77',
+                            800: '#1e3a5f',
+                            900: '#142842',
+                            950: '#0d1b2e',
+                        },
+                        gold: {
+                            100: '#fbf3e4',
+                            200: '#f5e3c0',
+                            400: '#dbb05c',
+                            500: '#c8963e',
+                            600: '#a67828',
+                        },
+                        offwhite: '#f7f8fa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f7f8fa;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef1f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c8963e;
+            border-radius: 9999px;
+        }
+        .gold-ribbon {
+            background: linear-gradient(90deg, #1e3a5f 0%, #c8963e 50%, #1e3a5f 100%);
+            height: 4px;
+        }
+        .id-card-pattern {
+            background-color: #1e3a5f;
+            background-image: radial-gradient(circle at 100% 0%, rgba(200, 150, 62, 0.25) 0%, transparent 50%),
+                              radial-gradient(circle at 0% 100%, rgba(39, 76, 119, 0.8) 0%, transparent 60%);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeUp 0.25s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-200 selection:text-navy-900">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] hidden w-[92%] max-w-sm transition-all">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-gold-500/50 flex items-center gap-3 text-xs sm:text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <span id="toast-msg">ተሳክቷል!</span>
+        </div>
+    </div>
+
+    <!-- ==================== 1. MEMBER ID LOGIN GATE ==================== -->
+    <div id="login-screen" class="min-h-screen flex flex-col justify-center items-center px-4 py-8 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white">
+        <div class="w-full max-w-md space-y-6 animate-fade">
+            <!-- Church Crest & Header -->
+            <div class="text-center space-y-2.5">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-navy-800 border-2 border-gold-500 shadow-xl flex flex-col items-center justify-center relative">
+                    <i data-lucide="cross" class="w-9 h-9 text-gold-400"></i>
+                    <span class="text-[10px] font-bold text-gold-200 tracking-wider mt-0.5">የኪዋ</span>
+                </div>
+                <h1 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                    የተሻለ ኪዳን ዋስ አለማቀፍ ቤተክርስቲያን
+                </h1>
+                <p class="text-xs sm:text-sm text-gold-400 font-medium flex items-center justify-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                    <span>ሚዛን ኮንደሚኒየም ፊት ለፊት</span>
+                </p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold-400/40 space-y-5">
+                <div class="space-y-1 text-center">
+                    <h2 class="font-serif font-bold text-lg text-navy-900">የምዕመናን መግቢያ</h2>
+                    <p class="text-xs text-slate-500">
+                        ከቤተክርስቲያን የተሰጠዎትን የመታወቂያ ኮድ ያስገቡ (ለምሳሌ፦ <span class="font-mono font-bold text-navy-800">BIC-0001</span>)
+                    </p>
+                </div>
+
+                <form onsubmit="handleMemberLogin(event)" class="space-y-4">
+                    <div>
+                        <label for="member-id-input" class="block text-xs font-bold text-slate-700 mb-1.5">የመታወቂያ ኮድ (Member ID)</label>
+                        <div class="relative">
+                            <i data-lucide="id-card" class="w-5 h-5 text-gold-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                type="text"
+                                id="member-id-input"
+                                required
+                                autocomplete="off"
+                                placeholder="BIC-0001"
+                                class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-offwhite border-2 border-slate-200 focus:border-navy-800 focus:bg-white focus:outline-none font-mono font-bold text-base uppercase tracking-wider text-navy-900 transition"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Error Message Box -->
+                    <div id="login-error-box" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-relaxed flex items-start gap-2.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                        <span id="login-error-text">ይህ የመታወቂያ ኮድ በቤተክርስቲያን መዝገብ ውስጥ አልተገኘም ወይም ገና አልተሞላም። እባክዎ ኮዱን ያረጋግጡ።</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2">
+                        <span>ወደ መተግበሪያው ግባ</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                    </button>
+                </form>
+
+                <!-- Sync Status & Admin Link -->
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <span id="login-registry-count" class="flex items-center gap-1">
+                        <i data-lucide="database" class="w-3.5 h-3.5 text-gold-600"></i>
+                        144 የተመዘገቡ አባላት
+                    </span>
+                    <button type="button" onclick="quickFillAdmin()" class="text-navy-700 hover:text-navy-900 font-bold underline underline-offset-2">
+                        አስተዳዳሪ (Admin)
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-center text-[11px] text-slate-300/80">
+                «እንዲሁም ኢየሱስ ለሚሻል ኪዳን ዋስ ሆኖአል።» — ዕብራውያን 7:22
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== 2. MAIN APP SHELL (HIDDEN UNTIL LOGGED IN) ==================== -->
+    <div id="main-app-shell" class="hidden flex-1 flex flex-col md:flex-row pb-20 md:pb-0">
+
+        <!-- Desktop Sidebar -->
+        <aside class="hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 bg-navy-900 text-white shadow-2xl z-30">
+            <div class="gold-ribbon w-full"></div>
+            <div class="p-5 border-b border-navy-800 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-navy-800 border border-gold-500/60 flex items-center justify-center shrink-0">
+                    <i data-lucide="cross" class="w-6 h-6 text-gold-400"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-serif font-bold text-sm leading-snug text-white">የተሻለ ኪዳን ዋስ</h1>
+                    <p class="text-[11px] text-gold-400">አለማቀፍ ቤተክርስቲያን</p>
+                    <p class="text-[10px] text-slate-300 truncate mt-0.5">ሚዛን ኮንደሚኒየም ፊት ለፊት</p>
+                </div>
+            </div>
+
+            <!-- Logged-in Mini User Badge -->
+            <div class="px-4 pt-4">
+                <div class="p-3 rounded-2xl bg-navy-800/90 border border-gold-500/30 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 font-bold text-xs flex items-center justify-center shrink-0" id="sidebar-avatar">
+                        BIC
+                    </div>
+                    <div class="min-w-0">
+                        <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">ምዕመን</p>
+                        <p id="sidebar-user-id" class="text-[11px] font-mono text-gold-400">BIC-0001</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 py-4 space-y-1.5">
+                <button onclick="switchTab('home')" data-nav="home" class="nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-bold bg-navy-800 text-gold-400 transition">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span>ዋና ገጽ (Dashboard)</span>
+                </button>
+                <button onclick="switchTab('mezmur')" data-nav="mezmur" class="nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-200 hover:bg-navy-800/60 transition">
+                    <i data-lucide="music" class="w-5 h-5"></i>
+                    <span>መዝሙር ደብተር</span>
+                </button>
+                <button onclick="switchTab('sermons')" data-nav="sermons" class="nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-200 hover:bg-navy-800/60 transition">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>ስብከት እና ማስታወሻ</span>
+                </button>
+                <button onclick="switchTab('prayer')" data-nav="prayer" class="nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-200 hover:bg-navy-800/60 transition">
+                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    <span>የጸሎት ርዕስ</span>
+                </button>
+                <button onclick="switchTab('profile')" data-nav="profile" class="nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-200 hover:bg-navy-800/60 transition">
+                    <i data-lucide="id-card" class="w-5 h-5"></i>
+                    <span id="desktop-profile-label">መታወቂያ (Profile)</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-navy-800">
+                <button onclick="logoutMember()" class="w-full py-2.5 px-4 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-200 text-xs font-bold flex items-center justify-center gap-2 border border-rose-800/50 transition">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>ውጣ / ኮድ ቀይር</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Sticky Top Header -->
+        <header class="md:hidden sticky top-0 z-30 bg-navy-900 text-white shadow-md">
+            <div class="gold-ribbon w-full"></div>
+            <div class="px-4 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-navy-800 border border-gold-500/50 flex items-center justify-center shrink-0">
+                        <i data-lucide="cross" class="w-5 h-5 text-gold-400"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-serif font-bold text-xs sm:text-sm leading-tight truncate text-white">የተሻለ ኪዳን ዋስ አለማቀፍ ቤ/ክ</h1>
+                        <p class="text-[10px] text-gold-400 truncate flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-2.5 h-2.5 shrink-0"></i>
+                            <span>ሚዛን ኮንደሚኒየም ፊት ለፊት</span>
+                        </p>
+                    </div>
+                </div>
+                <button onclick="switchTab('profile')" class="px-2.5 py-1.5 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-400 font-mono font-bold text-[11px] shrink-0 flex items-center gap-1">
+                    <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
+                    <span id="mobile-header-id">BIC-0001</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 md:pl-72 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+
+            <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+            <section id="tab-home" class="tab-view animate-fade space-y-6">
+                <!-- Personalized Member Greeting Banner -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="home-id-badge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-navy-800 text-gold-400">BIC-0001</span>
+                            <span id="home-dept-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-gold-100 text-navy-900">ምዕመን</span>
+                            <span id="home-status-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">✔ የታደሰ</span>
+                        </div>
+                        <h2 id="home-welcome-name" class="font-serif text-xl sm:text-2xl font-bold text-navy-900 pt-1">
+                            ሰላም አልማዝ አዶ!
+                        </h2>
+                        <p class="text-xs text-slate-500">ወደ የተሻለ ኪዳን ዋስ አለማቀፍ ቤተክርስቲያን ዲጂታል መተግበሪያ እንኳን በደህና መጡ።</p>
+                    </div>
+                    <button onclick="switchTab('profile')" class="self-start sm:self-center px-4 py-2.5 rounded-2xl bg-navy-50 hover:bg-navy-100 text-navy-800 text-xs font-bold flex items-center gap-2 border border-navy-200 transition shrink-0">
+                        <i data-lucide="id-card" class="w-4 h-4 text-gold-600"></i>
+                        <span>መታወቂያዬን እይ</span>
+                    </button>
+                </div>
+
+                <!-- Verse of the Day -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-6 sm:p-7 shadow-lg border border-gold-500/30">
+                    <div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none">
+                        <i data-lucide="book-open-check" class="w-44 h-44 text-gold-400"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/30">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                የዕለቱ የመጽሐፍ ቅዱስ ቃል
+                            </span>
+                            <button onclick="copyDailyVerse()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>ቃሉን ቅዳ</span>
+                            </button>
+                        </div>
+                        <blockquote id="daily-verse-text" class="font-serif text-base sm:text-xl leading-relaxed text-amber-50">
+                            «እንዲሁም ኢየሱስ ለሚሻል ኪዳን ዋስ ሆኖአል።... ስለዚህ ደግሞ በእርሱ ወደ እግዚአብሔር የሚመጡትን ፈጽሞ ሊያድናቸው ይቻለዋል።»
+                        </blockquote>
+                        <p id="daily-verse-ref" class="mt-3 text-xs sm:text-sm font-bold text-gold-400">
+                            — ወደ ዕብራውያን 7:22-25
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Shortcuts -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button onclick="switchTab('profile')" class="bg-white hover:bg-navy-50/50 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-left transition flex flex-col gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center">
+                            <i data-lucide="id-card" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-navy-900">ዲጂታል መታወቂያ</p>
+                            <p class="text-[11px] text-slate-500">ሙሉ የመዝገብ መረጃ</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('mezmur')" class="bg-white hover:bg-gold-100/30 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-left transition flex flex-col gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center">
+                            <i data-lucide="music" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-navy-900">መዝሙር ደብተር</p>
+                            <p class="text-[11px] text-slate-500">8 የአምልኮ መዝሙሮች</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('sermons')" class="bg-white hover:bg-navy-50/50 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-left transition flex flex-col gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                            <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-navy-900">ስብከት እና ማስታወሻ</p>
+                            <p class="text-[11px] text-slate-500">የግል ማስታወሻ ደብተር</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('prayer')" class="bg-white hover:bg-navy-50/50 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-left transition flex flex-col gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center">
+                            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-navy-900">የጸሎት ርዕስ</p>
+                            <p class="text-[11px] text-slate-500">አብረን እንጸልይ</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Weekly Church Services & Announcements -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Weekly Schedule -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="font-serif text-lg font-bold text-navy-900 flex items-center gap-2 mb-4">
+                            <i data-lucide="calendar-clock" class="w-5 h-5 text-gold-600"></i>
+                            የሳምንቱ ቋሚ የአምልኮ ፕሮግራሞች
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-offwhite border border-slate-200/70 flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-navy-800 text-gold-400 flex flex-col items-center justify-center shrink-0 font-bold text-xs">
+                                    <span>እሁድ</span>
+                                    <span class="text-[10px] font-normal text-slate-200">ጠዋት</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">የእሁድ ጠዋት የአምልኮ ጉባኤ</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">ዝማሬ፣ የእግዚአብሔር ቃል እና የጸሎት አገልግሎት</p>
+                                    <p class="text-xs font-bold text-navy-800 mt-1.5 flex items-center gap-1">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i> ከጠዋቱ 3:00 – 6:00 ሰዓት
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-offwhite border border-slate-200/70 flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-gold-100 text-navy-900 flex flex-col items-center justify-center shrink-0 font-bold text-xs border border-gold-400/50">
+                                    <span>ረቡዕ</span>
+                                    <span class="text-[10px] font-normal text-slate-600">ከሰዓት</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">የመጽሐፍ ቅዱስ ትምህርት ፕሮግራም</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">ጥልቅ የቃል ጥናት እና የህብረት ጊዜ</p>
+                                    <p class="text-xs font-bold text-navy-800 mt-1.5 flex items-center gap-1">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i> ከሰዓት 11:00 – 1:00 ሰዓት
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-offwhite border border-slate-200/70 flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-gold-100 text-navy-900 flex flex-col items-center justify-center shrink-0 font-bold text-xs border border-gold-400/50">
+                                    <span>አርብ</span>
+                                    <span class="text-[10px] font-normal text-slate-600">ምሽት</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">የጸሎት ፕሮግራም</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">የጋራ ምልጃ፣ የፈውስ ጸሎት እና አምልኮ</p>
+                                    <p class="text-xs font-bold text-navy-800 mt-1.5 flex items-center gap-1">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i> ከሰዓት 11:00 – 1:30 ሰዓት
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Announcements -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-lg font-bold text-navy-900 flex items-center gap-2">
+                                <i data-lucide="megaphone" class="w-5 h-5 text-gold-600"></i>
+                                የቤተክርስቲያን ማስታወቂያዎች
+                            </h3>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-navy-50 text-navy-800">ወቅታዊ</span>
+                        </div>
+                        <div id="announcements-list" class="space-y-4">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: MEZMUR BOOK ==================== -->
+            <section id="tab-mezmur" class="tab-view animate-fade hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-serif text-xl font-bold text-navy-900">የመዝሙር ደብተር</h2>
+                            <p class="text-xs text-slate-500">የአምልኮ መዝሙሮችን ይፈልጉ፣ ያንብቡ እና የተወደዱትን ያስቀምጡ</p>
+                        </div>
+                        <span id="hymn-count-badge" class="self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-gold-100 text-navy-900">
+                            8 መዝሙሮች
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="hymn-search" oninput="renderHymns()" placeholder="በመዝሙር ርዕስ ወይም በግጥም ይፈልጉ..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-offwhite border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-800 text-sm">
+                    </div>
+
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                        <button onclick="setHymnCategory('ሁሉም')" data-hymn-cat="ሁሉም" class="hymn-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-800 text-white shrink-0 transition">ሁሉም</button>
+                        <button onclick="setHymnCategory('ምስጋና')" data-hymn-cat="ምስጋና" class="hymn-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-offwhite text-slate-700 border border-slate-200 shrink-0 transition">ምስጋና</button>
+                        <button onclick="setHymnCategory('ጸሎት')" data-hymn-cat="ጸሎት" class="hymn-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-offwhite text-slate-700 border border-slate-200 shrink-0 transition">ጸሎት</button>
+                        <button onclick="setHymnCategory('ንስሐ')" data-hymn-cat="ንስሐ" class="hymn-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-offwhite text-slate-700 border border-slate-200 shrink-0 transition">ንስሐ</button>
+                        <button onclick="setHymnCategory('የተወደዱ')" data-hymn-cat="የተወደዱ" class="hymn-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-offwhite text-slate-700 border border-slate-200 shrink-0 transition flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-600"></i> የተወደዱ
+                        </button>
+                    </div>
+                </div>
+
+                <div id="hymns-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: SERMONS & NOTES ==================== -->
+            <section id="tab-sermons" class="tab-view animate-fade hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+                    <h2 class="font-serif text-xl font-bold text-navy-900">የስብከት መልዕክቶች እና የግል ማስታወሻ</h2>
+                    <p class="text-xs text-slate-500 mt-1">የስብከት ማጠቃለያዎችን ያንብቡ እና የራስዎን ማስታወሻ በመታወቂያ ኮድዎ ስር ያስቀምጡ</p>
+                </div>
+
+                <div id="sermons-list" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Per-Member Personal Notebook -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-lg font-bold text-navy-900 flex items-center gap-2">
+                            <i data-lucide="pen-line" class="w-5 h-5 text-gold-600"></i>
+                            የግል የስብከት ማስታወሻ ደብተር
+                        </h3>
+                        <span id="note-save-badge" class="text-xs font-bold text-emerald-700">በኮድዎ ስር ተቀምጧል</span>
+                    </div>
+                    <textarea id="member-sermon-notes" rows="5" oninput="saveMemberNotes()" placeholder="በጉባኤ ወቅት የተማሩትን ቃል እዚህ ይጻፉ..." class="w-full p-4 rounded-2xl bg-offwhite border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-800 text-sm leading-relaxed"></textarea>
+                    <div class="flex justify-end">
+                        <button onclick="saveMemberNotes(true)" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                            <i data-lucide="save" class="w-3.5 h-3.5 text-gold-400"></i>
+                            <span>ማስታወሻውን አስቀምጥ</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: PRAYER BOARD ==================== -->
+            <section id="tab-prayer" class="tab-view animate-fade hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-navy-900 flex items-center gap-2">
+                            <i data-lucide="heart-handshake" class="w-6 h-6 text-gold-600"></i>
+                            የምዕመናን የጸሎት ርዕስ መለዋወጫ
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">«ትፈወሱም ዘንድ እያንዳንዱ ስለ ሌላው ይጸልይ።» — ያዕቆብ 5:16</p>
+                    </div>
+
+                    <form onsubmit="submitPrayer(event)" class="space-y-3.5 pt-2 border-t border-slate-100">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ስም (ወይም ስም ሳይጠቅሱ ለመላክ)</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="prayer-author" placeholder="ስምዎ" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-800 text-sm">
+                                    <button type="button" onclick="setAnonymousPrayerName()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">
+                                        ስም ይደበቅ
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">የጸሎት ዘርፍ</label>
+                                <select id="prayer-category" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-800 text-sm">
+                                    <option value="ፈውስ እና ጤና">ፈውስ እና ጤና</option>
+                                    <option value="ቤተሰብ እና ትዳር">ቤተሰብ እና ትዳር</option>
+                                    <option value="ሥራ እና ትምህርት">ሥራ እና ትምህርት</option>
+                                    <option value="መንፈሳዊ ሕይወት">መንፈሳዊ ሕይወት</option>
+                                    <option value="ምስጋና">ምስጋና</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">የጸሎት ርዕስዎን ይጻፉ *</label>
+                            <textarea id="prayer-content" required rows="3" placeholder="ቤተክርስቲያን አብራ እንድትጸልይልዎ የሚፈልጉትን ጉዳይ እዚህ ይጻፉ..." class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-800 text-sm"></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-bold shadow transition flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                                <span>የጸሎት ርዕስ ላክ</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="prayer-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: MEMBER PROFILE & DIGITAL ID CARD / ADMIN ==================== -->
+            <section id="tab-profile" class="tab-view animate-fade hidden space-y-6">
+
+                <!-- A. REGULAR MEMBER DIGITAL ID CARD VIEW -->
+                <div id="member-profile-view" class="space-y-6">
+                    <!-- Realistic Digital Church ID Card -->
+                    <div class="id-card-pattern rounded-3xl p-5 sm:p-7 text-white shadow-2xl border-2 border-gold-500/70 relative overflow-hidden">
+                        <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-navy-950/70 border border-gold-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="cross" class="w-6 h-6 text-gold-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">ዲጂታል የምዕመን መታወቂያ</p>
+                                    <h2 class="font-serif font-bold text-sm sm:text-lg leading-snug text-white">
+                                        የተሻለ ኪዳን ዋስ አለማቀፍ ቤተክርስቲያን
+                                    </h2>
+                                    <p class="text-[11px] text-slate-300">ሚዛን ኮንደሚኒየም ፊት ለፊት</p>
+                                </div>
+                            </div>
+                            <div id="id-card-status-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0">
+                                ✔ የታደሰ
+                            </div>
+                        </div>
+
+                        <div class="pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+                            <div class="flex items-center gap-4">
+                                <div id="id-card-initials" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-serif font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-lg shrink-0">
+                                    አአ
+                                </div>
+                                <div class="space-y-1">
+                                    <span id="id-card-code" class="inline-block font-mono font-extrabold text-sm sm:text-base px-3 py-0.5 rounded-lg bg-white/15 text-gold-400 tracking-wider">
+                                        BIC-0001
+                                    </span>
+                                    <h3 id="id-card-fullname" class="font-serif font-bold text-xl sm:text-2xl text-white">
+                                        አልማዝ አዶ
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-gold-200 font-medium flex items-center gap-1.5">
+                                        <i data-lucide="award" class="w-4 h-4 text-gold-400"></i>
+                                        <span>የአገልግሎት ክፍል፦ <strong id="id-card-dept" class="text-white">ምዕመን</strong></span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-navy-950/60 border border-white/10 rounded-2xl px-4 py-2.5 text-xs space-y-1 shrink-0">
+                                <div class="flex justify-between gap-4">
+                                    <span class="text-slate-400">የተመዘገበበት/የታደሰበት፦</span>
+                                    <span id="id-card-reg" class="font-mono font-bold text-white">2026-07-24</span>
+                                </div>
+                                <div class="flex justify-between gap-4">
+                                    <span class="text-slate-400">የሚያበቃበት ቀን (+12 ወር)፦</span>
+                                    <span id="id-card-exp" class="font-mono font-bold text-gold-400">2027-07-24</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Registry Warning / Note Alert (Shown if phone missing or notes exist) -->
+                    <div id="profile-registry-note-alert" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold">የቤተክርስቲያን መዝገብ ማሳሰቢያ (Registry Note)፦</p>
+                            <p id="profile-registry-note-text" class="mt-0.5 text-amber-800"></p>
+                        </div>
+                    </div>
+
+                    <!-- Structured Excel Details Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Card 1: Personal Info -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                            <h3 class="font-serif font-bold text-base text-navy-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                                <i data-lucide="user-check" class="w-5 h-5 text-gold-600"></i>
+                                ግላዊ መረጃ (Personal Info)
+                            </h3>
+                            <div class="space-y-3 text-xs sm:text-sm">
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">ጾታ (Gender)</span>
+                                    <span id="prof-gender" class="font-bold text-slate-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">እድሜ (Age)</span>
+                                    <span id="prof-age" class="font-bold text-slate-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">ስልክ ቁጥር (Phone)</span>
+                                    <span id="prof-phone" class="font-mono font-bold text-slate-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">የመኖሪያ አድራሻ (Address)</span>
+                                    <span id="prof-address" class="font-bold text-slate-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1">
+                                    <span class="text-slate-500">ቀበሌ (Kebele)</span>
+                                    <span id="prof-kebele" class="font-bold text-slate-900">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Family & Household Info -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                            <h3 class="font-serif font-bold text-base text-navy-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                                <i data-lucide="users" class="w-5 h-5 text-gold-600"></i>
+                                የቤተሰብ ሁኔታ (Family & Household)
+                            </h3>
+                            <div class="space-y-3 text-xs sm:text-sm">
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">የጋብቻ ሁኔታ</span>
+                                    <span id="prof-marital" class="font-bold text-slate-900 text-right">-</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">የቤተሰብ ኮድ (Family ID)</span>
+                                    <span id="prof-fam-id" class="font-mono font-bold text-navy-800">-</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-500">በቤተሰብ ውስጥ ድርሻ</span>
+                                    <span id="prof-fam-role" class="font-bold text-slate-900 text-right">-</span>
+                                </div>
+                                <div class="py-1 border-b border-slate-50 space-y-1">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-slate-500 shrink-0">የትዳር አጋር (Spouse)</span>
+                                        <span id="prof-spouse" class="font-bold text-navy-800 text-right">-</span>
+                                    </div>
+                                    <div id="prof-spouse-phone-row" class="hidden text-right text-xs text-slate-500">
+                                        የትዳር አጋር ስልክ፦ <span id="prof-spouse-phone" class="font-mono font-bold text-slate-800"></span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center py-1">
+                                    <span class="text-slate-500">የልጆች ብዛት</span>
+                                    <span id="prof-children" class="font-bold text-slate-900">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. ADMIN REGISTRY & ANALYTICS VIEW (VISIBLE WHEN LOGGED IN AS ADMIN-2026) -->
+                <div id="admin-dashboard-view" class="hidden space-y-6">
+                    <div class="bg-navy-900 text-white rounded-3xl p-6 shadow-xl border border-gold-500/40 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-500/20 text-gold-400">የአስተዳዳሪ ቁጥጥር (Admin Mode)</span>
+                                <h2 class="font-serif text-xl sm:text-2xl font-bold mt-2">የቤተክርስቲያን ምዕመናን መዝገብ እና ስታቲስቲክስ</h2>
+                            </div>
+                            <button onclick="syncFromGoogleSheet(true)" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs flex items-center gap-2 self-start shrink-0 transition">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                <span>አሁን አድስ (Sync Now)</span>
+                            </button>
+                        </div>
+
+                        <!-- Summary Stats -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="bg-navy-800/90 p-3.5 rounded-2xl border border-white/10">
+                                <p class="text-[11px] text-slate-300">ጠቅላላ ምዕመናን</p>
+                                <p id="stat-total" class="text-2xl font-extrabold text-gold-400 mt-0.5">144</p>
+                            </div>
+                            <div class="bg-navy-800/90 p-3.5 rounded-2xl border border-white/10">
+                                <p class="text-[11px] text-slate-300">ወንድ / ሴት</p>
+                                <p id="stat-gender" class="text-lg font-extrabold text-white mt-1">63 / 81</p>
+                            </div>
+                            <div class="bg-navy-800/90 p-3.5 rounded-2xl border border-white/10">
+                                <p class="text-[11px] text-slate-300">አገልጋዮች (ኳዬር/ዲያቆን/መሪ)</p>
+                                <p id="stat-servers" class="text-2xl font-extrabold text-emerald-400 mt-0.5">14</p>
+                            </div>
+                            <div class="bg-navy-800/90 p-3.5 rounded-2xl border border-white/10">
+                                <p class="text-[11px] text-slate-300">ስልክ የሌላቸው / ማሳሰቢያ</p>
+                                <p id="stat-warnings" class="text-2xl font-extrabold text-amber-400 mt-0.5">15</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter All Members -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="admin-member-search" oninput="renderAdminMemberTable()" placeholder="በስም፣ በBIC ኮድ፣ በስልክ ወይም በሰፈር ይፈልጉ..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-offwhite border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-800 text-sm">
+                            </div>
+                            <select id="admin-member-filter" onchange="renderAdminMemberTable()" class="px-4 py-3 rounded-2xl bg-offwhite border border-slate-200 text-xs sm:text-sm font-bold text-navy-900">
+                                <option value="ALL">ሁሉም ምዕመናን (All)</option>
+                                <option value="ACTIVE">✔ የታደሰ (Active)</option>
+                                <option value="EXPIRING">⚠️ ማደሻው ደርሷል / ያለፈበት</option>
+                                <option value="MISSING_PHONE">📵 ስልክ ያልተሞላ / ችግር ያለበት</option>
+                                <option value="SERVERS">🎵 አገልጋዮች (ኳዬር / ዲያቆን / መሪ)</option>
+                            </select>
+                        </div>
+
+                        <div id="admin-members-list" class="divide-y divide-slate-100 max-h-[520px] overflow-y-auto">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Admin Quick Content Editor (Verse & Announcement) -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                        <h3 class="font-serif font-bold text-base text-navy-900 flex items-center gap-2">
+                            <i data-lucide="edit-3" class="w-5 h-5 text-gold-600"></i>
+                            የዕለቱ ቃል እና ማስታወቂያ ማስተካከያ
+                        </h3>
+                        <form onsubmit="saveAdminAnnouncement(event)" class="space-y-3">
+                            <input type="text" id="admin-ann-title" required placeholder="የአዲስ ማስታወቂያ ርዕስ..." class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-slate-200 text-sm">
+                            <textarea id="admin-ann-body" required rows="2" placeholder="የማስታወቂያው ዝርዝር መልዕክት..." class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-slate-200 text-sm"></textarea>
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-navy-800 text-white text-xs font-bold hover:bg-navy-900 transition">
+                                + አዲስ ማስታወቂያ ለጥፍ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- C. GOOGLE SHEETS LIVE SYNC SETUP CARD (Accessible on Profile) -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 class="font-serif font-bold text-base text-navy-900 flex items-center gap-2">
+                                <i data-lucide="sheet" class="w-5 h-5 text-emerald-600"></i>
+                                ከExcel / Google Sheets ጋር በቀጥታ ማገናኛ (Live Sync)
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Excel ፋይልዎን Google Sheets ላይ ሲጭኑና ሲያድሱ አፑ በቀጥታ አዲሱን መረጃ እንዲያነብ ያደርጋል።
+                            </p>
+                        </div>
+                        <span id="sheet-sync-indicator" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0">
+                            144 አባላት ተጭነዋል
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-slate-700">Google Apps Script Web App URL</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="google-sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl bg-offwhite border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            <button type="button" onclick="saveAndSyncSheetUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>አስቀምጥ እና አሁን አድስ (Sync Now)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" onclick="copyGoogleAppsScriptCode()" class="px-3.5 py-2 rounded-xl bg-navy-50 hover:bg-navy-100 text-navy-800 text-xs font-bold flex items-center gap-1.5 border border-navy-200 transition">
+                            <i data-lucide="code" class="w-4 h-4 text-gold-600"></i>
+                            <span>የGoogle Apps Script ኮድ ቅዳ (Copy Script)</span>
+                        </button>
+                        <button type="button" onclick="toggleScriptGuide()" class="text-xs font-bold text-navy-700 underline">
+                            እንዴት እንደሚገናኝ መመሪያ እይ
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Setup Instructions -->
+                    <div id="script-setup-guide" class="hidden p-4 rounded-2xl bg-offwhite border border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                        <p class="font-bold text-navy-900">Excel ፋይልዎን ከአፑ ጋር የማገናኛ 3 ቀላል ደረጃዎች፦</p>
+                        <ol class="list-decimal list-inside space-y-1">
+                            <li><strong>Yeteshale_Kidan_Church_Members_Clean.xlsx</strong> ፋይልን ወደ Google Drive ሰቅለው በ<strong>Google Sheets</strong> ይክፈቱት።</li>
+                            <li>ከላይ <strong>Extensions → Apps Script</strong> የሚለውን ከፍተው ከላይ ባለው ቁልፍ የቀዱትን ኮድ ይለጥፉ (Paste)።</li>
+                            <li><strong>Deploy → New deployment → Web app</strong> (Who has access: <em>Anyone</em>) ብለው የሚሰጥዎትን <strong>Web App URL</strong> ከላይ ባለው ሳጥን ውስጥ ያስቀምጡ።</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <div class="pt-2">
+                    <button onclick="logoutMember()" class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span>ውጣ / ኮድ ቀይር (Logout)</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Mobile Bottom Navigation (5 Tabs) -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl z-30">
+            <div class="grid grid-cols-5 h-16">
+                <button onclick="switchTab('home')" data-nav="home" class="nav-mobile flex flex-col items-center justify-center gap-1 text-navy-800 font-bold">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span class="text-[10px]">ዋና ገጽ</span>
+                </button>
+                <button onclick="switchTab('mezmur')" data-nav="mezmur" class="nav-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+                    <i data-lucide="music" class="w-5 h-5"></i>
+                    <span class="text-[10px]">መዝሙር</span>
+                </button>
+                <button onclick="switchTab('sermons')" data-nav="sermons" class="nav-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span class="text-[10px]">ስብከት</span>
+                </button>
+                <button onclick="switchTab('prayer')" data-nav="prayer" class="nav-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    <span class="text-[10px]">ጸሎት</span>
+                </button>
+                <button onclick="switchTab('profile')" data-nav="profile" class="nav-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+                    <i data-lucide="id-card" class="w-5 h-5"></i>
+                    <span class="text-[10px]">መታወቂያ</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ==================== HYMN FULL-SCREEN READING MODAL ==================== -->
+    <div id="hymn-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4">
+        <div class="bg-offwhite w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-gold-400/50">
+            <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <span id="modal-hymn-cat" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400">ምስጋና</span>
+                    <h3 id="modal-hymn-title" class="font-serif font-bold text-lg mt-1">የመዝሙር ርዕስ</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleModalFavorite()" id="modal-fav-btn" class="p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white transition">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="closeHymnModal()" class="p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="bg-gold-100 px-5 py-2.5 border-b border-gold-200 flex items-center justify-between shrink-0">
+                <span class="text-xs font-bold text-navy-900">የፊደል መጠን፦</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="changeLyricFontSize(-2)" class="px-3.5 py-1.5 rounded-xl bg-white border border-gold-400 text-xs font-bold text-navy-900">A- (አሳንስ)</button>
+                    <button onclick="changeLyricFontSize(2)" class="px-3.5 py-1.5 rounded-xl bg-white border border-gold-400 text-xs font-bold text-navy-900">A+ (አሳድግ)</button>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto flex-1 bg-white">
+                <pre id="modal-hymn-lyrics" style="font-size: 18px;" class="font-sans whitespace-pre-wrap leading-loose text-slate-900 font-medium"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. EMBEDDED EXCEL REGISTRY (ALL 144 MEMBERS) ====================
+        const EMBEDDED_MEMBERS = {
+            "BIC-0001":{"n":"አልማዝ አዶ","g":"ሴት","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0947188928","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴት-3)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":3,"rg":"2026-07-24","ex":"2027-07-24","nt":""},
+            "BIC-0002":{"n":"ሙልጌታ አደሜ አምቦ","g":"ወንድ","a":42,"ad":"ሚዛን-","k":"አዲስ ከተማ","p":"0913033389","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴት-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0003":{"n":"አቡዬ ቦጋለ ገብሬ","g":"ወንድ","a":20,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0903069145","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-1)","f":"FAM-01","r":"ባል (Husband)","s":"አሳየች አክሊሉ (BIC-0004)","sn":1,"dg":1,"rg":"2026-08-23","ex":"2027-08-23","nt":""},
+            "BIC-0004":{"n":"አሳየች አክሊሉ","g":"ሴት","a":20,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴት-1)","f":"FAM-01","r":"ሚስት (Wife)","s":"አቡዬ ቦጋለ ገብሬ (BIC-0003)","sn":1,"dg":1,"rg":"2026-08-23","ex":"2027-08-23","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0005":{"n":"መልካሙ ቸርነት ሻዊ","g":"ወንድ","a":35,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0908640765","d":"ምዕመን","m":"ያገባ-(ወ-3-ሴ-1)","f":"FAM-02","r":"ባል (Husband)","s":"አልማዝ አሰፋ (BIC-0006)","sn":3,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0006":{"n":"አልማዝ አሰፋ","g":"ሴት","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0903756367","d":"ምዕመን","m":"ያገባች-(ወ-3-ሴ-1)","f":"FAM-02","r":"ሚስት (Wife)","s":"መልካሙ ቸርነት ሻዊ (BIC-0005)","sn":3,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0007":{"n":"ኤንስፐክተር ጸሃይ ከበደ","g":"ሴት","a":36,"ad":"ሚዛን-አዲስ ከተማ","k":"አዲስ ከተማ","p":"0985178414","d":"ምዕመን","m":"ያገባች-(ወ-4-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":4,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0008":{"n":"መልካሙ በዛብህ","g":"ወንድ","a":27,"ad":"ሚዛን-ስታድዬም","k":"ህብረት","p":"0910822060","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-03","r":"ባል (Husband)","s":"ትግስት ገበየው ገባቦ (BIC-0009)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0009":{"n":"ትግስት ገበየው ገባቦ","g":"ሴት","a":24,"ad":"ሚዛን-ስታድዬም","k":"ህብረት","p":"0984686014","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-03","r":"ሚስት (Wife)","s":"መልካሙ በዛብህ (BIC-0008)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0010":{"n":"ፍካዱ ወ/ማርያም ግቦ","g":"ወንድ","a":30,"ad":"ሚዛን-","k":"ህብረት","p":"0917916173","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-1)","f":"FAM-04","r":"ባል (Husband)","s":"ገነት አዴሎ (BIC-0011)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0011":{"n":"ገነት አዴሎ","g":"ሴት","a":28,"ad":"ሚዛን-","k":"ህብረት","p":"","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-1)","f":"FAM-04","r":"ሚስት (Wife)","s":"ፍካዱ ወ/ማርያም ግቦ (BIC-0010)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0012":{"n":"መስፍን መለሰ ገ/ኪዳን","g":"ወንድ","a":30,"ad":"ሚዛን-","k":"ህብረት","p":"0931468490","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0014":{"n":"አብያት አስፋየው","g":"ሴት","a":21,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0900244135","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-05","r":"ሚስት (Wife)","s":"በላይ በዛብህ (BIC-0015)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0015":{"n":"በላይ በዛብህ","g":"ወንድ","a":31,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0900257723","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-05","r":"ባል (Husband)","s":"አብያት አስፋየው (BIC-0014)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0016":{"n":"አስራት ገ/ማርያም ባዩ","g":"ወንድ","a":52,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0943025531","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-06","r":"ባል (Husband)","s":"አስቃል ገብሬ (BIC-0017)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0017":{"n":"አስቃል ገብሬ","g":"ሴት","a":50,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-06","r":"ሚስት (Wife)","s":"አስራት ገ/ማርያም ባዩ (BIC-0016)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0018":{"n":"ተክሌ መሮ አዶ","g":"ወንድ","a":24,"ad":"ሚዛን-","k":"ህብረት","p":"0966718365","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-07","r":"ባል (Husband)","s":"በየነች ታደሰ መሮ (BIC-0019)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0019":{"n":"በየነች ታደሰ መሮ","g":"ሴት","a":25,"ad":"ሚዛን-","k":"ህብረት","p":"0940708712","d":"ኳዬር","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-07","r":"ሚስት (Wife)","s":"ተክሌ መሮ አዶ (BIC-0018)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0020":{"n":"መለሰ መላኩ","g":"ወንድ","a":32,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0927713205","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-08","r":"ባል (Husband)","s":"መሰረት አለሙ (BIC-0021)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0021":{"n":"መሰረት አለሙ","g":"ሴት","a":24,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0952607759","d":"ኳዬር","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-08","r":"ሚስት (Wife)","s":"መለሰ መላኩ (BIC-0020)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0022":{"n":"አቸ አለሙ አዶ","g":"ሴት","a":50,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"","d":"ምዕመን","m":"1","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0023":{"n":"መሠረት ወዳጆ ወ/ስላሴ","g":"ወንድ","a":30,"ad":"ሚዛን-","k":"ህብረት","p":"0986450342","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-09","r":"ባል (Husband)","s":"አበራሽ አዲኖ አርም (BIC-0024)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0024":{"n":"አበራሽ አዲኖ አርም","g":"ሴት","a":24,"ad":"ሚዛን-","k":"ህብረት","p":"0907658005","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-09","r":"ሚስት (Wife)","s":"መሠረት ወዳጆ ወ/ስላሴ (BIC-0023)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0025":{"n":"ዳንኤል ከሮ ጋዋ","g":"ወንድ","a":22,"ad":"ሚዛን-አዲስ ከተማ","k":"አዲስ ከተማ","p":"0957485233","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-10","r":"ባል (Husband)","s":"አስተር የቦ አዶ (BIC-0026)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0026":{"n":"አስተር የቦ አዶ","g":"ሴት","a":20,"ad":"ሚዛን-አዲስ ከተማ","k":"አዲስ ከተማ","p":"0938071402","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-10","r":"ሚስት (Wife)","s":"ዳንኤል ከሮ ጋዋ (BIC-0025)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0027":{"n":"ተስፋነሽ ገዛኄኝ","g":"ሴት","a":23,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0901248815","d":"ኳዬር","m":"ያገባች-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0028":{"n":"አማኑኤል አለማየሁ ገብሬ","g":"ወንድ","a":20,"ad":"ሚዛን-ደደቢት","k":"ህብረት","p":"","d":"ኳዬር","m":"ያላገባ","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0029":{"n":"ብራሀኑ ዘለቀ","g":"ወንድ","a":22,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0944897332","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-1)","f":"FAM-11","r":"ባል (Husband)","s":"ታአራት ታከለ (BIC-0030)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0030":{"n":"ታአራት ታከለ","g":"ሴት","a":30,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0972611541","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-1)","f":"FAM-11","r":"ሚስት (Wife)","s":"ብራሀኑ ዘለቀ (BIC-0029)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0031":{"n":"ማርቆስ አለማየሁ","g":"ወንድ","a":20,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0952419130","d":"ኳዬር","m":"ያላገባ","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-09","ex":"2027-09-09","nt":""},
+            "BIC-0032":{"n":"ጠረፏ ወንድሙ","g":"ሴት","a":28,"ad":"ሚዛን-ቦጃ","k":"ህብረት","p":"0922384870","d":"ምዕመን","m":"ሴት 2","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0033":{"n":"ፋናዬ ዘርሁን አሸብር","g":"ሴት","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0935115226","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0034":{"n":"ካሣሁን ከበደ","g":"ወንድ","a":30,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0926654127","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-37","r":"ባል (Husband)","s":"ጸዳል ጌታቸው (BIC-0036)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0035":{"n":"ዮሐንስ መንገሻ እንዳለ","g":"ወንድ","a":26,"ad":"ሚዛን-","k":"ህብረት","p":"0917523809","d":"ምዕመን","m":"ያላገባ","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0036":{"n":"ጸዳል ጌታቸው","g":"ሴት","a":25,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0902841555","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-37","r":"ሚስት (Wife)","s":"ካሣሁን ከበደ (BIC-0034)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0037":{"n":"መቅደስ ክፍሌ ዘውዴ","g":"ሴት","a":22,"ad":"ሚዛን-ከፋ-በር","k":"","p":"0962166766","d":"ምዕመን","m":"ያላገባች","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0038":{"n":"አልማዝ ከተማ","g":"ሴት","a":26,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0942465964","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0039":{"n":"ዝናሽ መስፍን ገ/ማርያም","g":"ሴት","a":26,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0960580193","d":"ኳዬር+ዲያቆን","m":"ፈት-(ሴት-3)","f":"","r":"ፈት","s":"","sn":0,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0040":{"n":"ማሙሽ ሀብታሙ ታፈሰ","g":"ወንድ","a":20,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0900270659","d":"ምዕመን","m":"ያላገባ","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0041":{"n":"ታከለ ታደሰ ሸዎ","g":"ወንድ","a":45,"ad":"ሚዛን-ይቻላል መንደር","k":"አዲስ ከተማ","p":"0915956074","d":"ምዕመን","m":"ያገባ-(ወ-3-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":3,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0042":{"n":"ብርሃኑ ሐ/ማርያም","g":"ወንድ","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0934309517","d":"ምዕመን","m":"ያገባ-(ወ-3-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":3,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0043":{"n":"አስማማው አሰፋ","g":"ወንድ","a":32,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0918955074","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0044":{"n":"ዘነበ በዛብህ ሻጨም","g":"ወንድ","a":22,"ad":"ሚዛን-ቦርሳ","k":"ህብረት","p":"0903454345","d":"ምዕመን","m":"ያላገባ","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0045":{"n":"ትግስት አበበ ቡዛየሁ","g":"ሴት","a":24,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0999375857","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0046":{"n":"አበዛሽ አበበ ቡዛየሁ","g":"ሴት","a":24,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0946020625","d":"ምዕመን","m":"ያላገባች","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0047":{"n":"እታገኝ አደቡ","g":"ሴት","a":40,"ad":"ሚዛን-","k":"ህብረት","p":"0976115458","d":"ምዕመን","m":"ያገባች-(ወ-0-ሴ-3)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":0,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0048":{"n":"ምናሉሽ አደመ ዘለቀ","g":"ሴት","a":23,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"9048973","d":"ምዕመን","m":"ፈት-(ሴት-1)","f":"","r":"ፈት","s":"","sn":0,"dg":1,"rg":"2026-09-09","ex":"2027-09-09","nt":"ስልክ ቁጥር (9048973) 10 አሃዝ አይደለም"},
+            "BIC-0049":{"n":"ትግስት አቡሽ","g":"ሴት","a":22,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0935112193","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-12","r":"ሚስት (Wife)","s":"ሻንቆ አጋራሻ (BIC-0050)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0050":{"n":"ሻንቆ አጋራሻ","g":"ወንድ","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0917248066","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-12","r":"ባል (Husband)","s":"ትግስት አቡሽ (BIC-0049)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0051":{"n":"አየለች አስፋው","g":"ሴት","a":28,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0991349806","d":"ምዕመን","m":"ያላገባች","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0052":{"n":"እጅጋየው አቱሞ","g":"ሴት","a":25,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0915418756","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0053":{"n":"ታምራት","g":"ወንድ","a":35,"ad":"ሚዛን-ይቻላል መንደር","k":"አዲስ ከተማ","p":"0907391125","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-13","r":"ባል (Husband)","s":"ውድነሽ በዛብህ (BIC-0054)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0054":{"n":"ውድነሽ በዛብህ","g":"ሴት","a":25,"ad":"ሚዛን-ይቻላል መንደር","k":"አዲስ ከተማ","p":"0951554526","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-13","r":"ሚስት (Wife)","s":"ታምራት (BIC-0053)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0055":{"n":"ብርሃኔ ዘለቀ ወ/ስላሴ","g":"ሴት","a":50,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0936800987","d":"ምዕመን","m":"ያገባች-(ወ-0-ሴ-4)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":0,"dg":4,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0056":{"n":"አሳመነች አድማሱ","g":"ሴት","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0931987075","d":"ምዕመን","m":"ያገባች-(ወ-0-ሴ-4)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":0,"dg":4,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0057":{"n":"አበዛሽ አየለ","g":"ሴት","a":32,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0917900325","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"FAM-14","r":"ሚስት (Wife)","s":"አትርሴ መንገሻ (BIC-0058)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0058":{"n":"አትርሴ መንገሻ","g":"ወንድ","a":32,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0983905053","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-2)","f":"FAM-14","r":"ባል (Husband)","s":"አበዛሽ አየለ (BIC-0057)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0059":{"n":"ብርሃኑ አድማሱ አበበ","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0935486251","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-15","r":"ባል (Husband)","s":"ቤቴልሄም ብርሃኑ ገ/ስላሴ (BIC-0060)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0060":{"n":"ቤቴልሄም ብርሃኑ ገ/ስላሴ","g":"ሴት","a":24,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0900256086","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-15","r":"ሚስት (Wife)","s":"ብርሃኑ አድማሱ አበበ (BIC-0059)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0061":{"n":"ተግሰት ጠላዉን ዳባ","g":"ሴት","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0968000898","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-38","r":"ሚስት (Wife)","s":"ጠጋብ ታደሰ (BIC-0132)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0062":{"n":"አማኑኤል የቦ","g":"ወንድ","a":26,"ad":"ሚዛን-ቦጃ","k":"ህብረት","p":"0931207267","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-16","r":"ባል (Husband)","s":"አስተር አሰፋ (BIC-0063)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0063":{"n":"አስተር አሰፋ","g":"ሴት","a":21,"ad":"ሚዛን-ቦጃ","k":"ህብረት","p":"0986191573","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-16","r":"ሚስት (Wife)","s":"አማኑኤል የቦ (BIC-0062)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0064":{"n":"ንጋቴ አለሙ አንቦ","g":"ሴት","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0979749141","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-17","r":"ሚስት (Wife)","s":"አክሊሉ አድማሱ (BIC-0065)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0065":{"n":"አክሊሉ አድማሱ","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0948927086","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-17","r":"ባል (Husband)","s":"ንጋቴ አለሙ አንቦ (BIC-0064)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0066":{"n":"ገነት ወንድሙ","g":"ሴት","a":22,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0943340550","d":"ዲያቆን","m":"ያገባች-(ወ-3-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":3,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0067":{"n":"በላቸው አበበ","g":"ወንድ","a":29,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0953089997","d":"ዲያቆን","m":"ያገባ-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0068":{"n":"ወይንሸት አበበ","g":"ሴት","a":27,"ad":"","k":"","p":"0931797133","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0069":{"n":"አስተር ገብሬ","g":"ሴት","a":37,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0993714123","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0070":{"n":"አብነት አጦ","g":"ሴት","a":22,"ad":"ሚዛን-ቦጃ","k":"ህብረት","p":"0949518895","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0071":{"n":"ተስፋነሽ አቱሞ መሮ","g":"ሴት","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"9311046809","d":"ኳዬር+ዲያቆን","m":"ያገባች-(ወ-3-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":3,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር (9311046809) 10 አሃዝ አይደለም"},
+            "BIC-0072":{"n":"ነጻነት ተክሌ አቱሞ","g":"ሴት","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0905399276","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"FAM-18","r":"ሚስት (Wife)","s":"ካሳሁን ደሳለኝ አንቦ (BIC-0073)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0073":{"n":"ካሳሁን ደሳለኝ አንቦ","g":"ወንድ","a":26,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0972359770","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"FAM-18","r":"ባል (Husband)","s":"ነጻነት ተክሌ አቱሞ (BIC-0072)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0075":{"n":"አማኑኤል አለሙ","g":"ወንድ","a":28,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0905122993","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-39","r":"ባለትዳር (የትዳር አጋር ያልተመዘገበ/ያልተገናኘ)","s":"","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":"የድሮ ቤተሰብ ቁ: 20 (የትዳር አጋር ዝርዝር ውስጥ አልተገኘም)"},
+            "BIC-0076":{"n":"ገነት ገላዬ ገብሬ","g":"ሴት","a":28,"ad":"ሚዛን-","k":"ህብረት","p":"0904755721","d":"መዘምራን","m":"ያገባች-(ወ-1-ሴ-3)","f":"FAM-19","r":"ሚስት (Wife)","s":"መለሰ አሰፋ አለማየሁ (BIC-0077)","sn":1,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0077":{"n":"መለሰ አሰፋ አለማየሁ","g":"ወንድ","a":33,"ad":"ሚዛን-","k":"ህብረት","p":"0932667012","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-3)","f":"FAM-19","r":"ባል (Husband)","s":"ገነት ገላዬ ገብሬ (BIC-0076)","sn":1,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0078":{"n":"መስፍን መሮ","g":"ወንድ","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-4)","f":"FAM-40","r":"ባል (Husband)","s":"ሙሉነሽ መንገሻ (BIC-0126)","sn":2,"dg":4,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0079":{"n":"ስታየው አንቦ ወ/ማረያም","g":"ወንድ","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0977673751","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0080":{"n":"አየለች ገብረ","g":"ሴት","a":25,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0982268798","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-20","r":"ሚስት (Wife)","s":"በዛብ አበበ (BIC-0081)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0081":{"n":"በዛብ አበበ","g":"ወንድ","a":27,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0931017437","d":"ዲያቆን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-20","r":"ባል (Husband)","s":"አየለች ገብረ (BIC-0080)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0082":{"n":"ጌታቸው አበበ","g":"ወንድ","a":28,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0979288918","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0084":{"n":"ተካልኝ ደመቀ ደስታ","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0925767663","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-2)","f":"FAM-21","r":"ባል (Husband)","s":"ደመቀች ደምሴ (BIC-0085)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0085":{"n":"ደመቀች ደምሴ","g":"ሴት","a":20,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0935813976","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"FAM-21","r":"ሚስት (Wife)","s":"ተካልኝ ደመቀ ደስታ (BIC-0084)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0086":{"n":"አምሳል አለማየሁ","g":"ሴት","a":25,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"9","d":"ምዕመን","m":"ያላገባች","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር (9) 10 አሃዝ አይደለም"},
+            "BIC-0088":{"n":"ገድዮን ማሸካ ዳባ","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ሸኩስ","p":"0936302043","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0089":{"n":"ሀይሎ አጋራሻ","g":"ወንድ","a":21,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0915697572","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"FAM-22","r":"ባል (Husband)","s":"አሰቲረ ተፋራ (BIC-0090)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0090":{"n":"አሰቲረ ተፋራ","g":"ሴት","a":21,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0978470422","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"FAM-22","r":"ሚስት (Wife)","s":"ሀይሎ አጋራሻ (BIC-0089)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0091":{"n":"ዮሐንስ አማየሁ","g":"ወንድ","a":25,"ad":"ሚዛን-ደደቢት","k":"ህብረት","p":"0910288205","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-23","r":"ባል (Husband)","s":"ወርቅነሽ እምቶ የቦ (BIC-0092)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0092":{"n":"ወርቅነሽ እምቶ የቦ","g":"ሴት","a":27,"ad":"ሚዛን-ደደቢት","k":"ህብረት","p":"0938725015","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-23","r":"ሚስት (Wife)","s":"ዮሐንስ አማየሁ (BIC-0091)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0093":{"n":"መንግስቱ አለማየሁ","g":"ወንድ","a":31,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0936385062","d":"ሌላ","m":"ያገባች-(ወ-2-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0094":{"n":"ሰጦታ ንጉሴ ጋወ","g":"ወንድ","a":18,"ad":"ሚዛን-ደደቢት","k":"ህብረት","p":"0903229172","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0095":{"n":"መቅደስ አማት","g":"ሴት","a":35,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"","d":"ዲያቆን","m":"ያገባች-(ወ-5-ሴ-3)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":5,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0096":{"n":"ወልየስ ወርቁ በዛበህ","g":"ወንድ","a":32,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0938210558","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-24","r":"ባል (Husband)","s":"ትግስት አስፋው (BIC-0097)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0097":{"n":"ትግስት አስፋው","g":"ሴት","a":26,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0993714397","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-24","r":"ሚስት (Wife)","s":"ወልየስ ወርቁ በዛበህ (BIC-0096)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0098":{"n":"አቤነዘር ጥላሁን","g":"ወንድ","a":18,"ad":"ሚዛን-ደደቢት","k":"ህብረት","p":"0956387854","d":"ምዕመን","m":"ያላገባ","f":"","r":"ያላገባ/ች","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0099":{"n":"ሰለሞን የቦ ከበደ","g":"ወንድ","a":27,"ad":"ሚዛን-ገበያ መዳ","k":"ህብረት","p":"0973461973","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-25","r":"ባል (Husband)","s":"መሠረት (BIC-0100)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0100":{"n":"መሠረት","g":"ሴት","a":25,"ad":"ሚዛን-ገበያ መዳ","k":"ህብረት","p":"0953953456","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-25","r":"ሚስት (Wife)","s":"ሰለሞን የቦ ከበደ (BIC-0099)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0101":{"n":"አንድነት በላቸው አበጀ","g":"ወንድ","a":29,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0951481660","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"FAM-26","r":"ባል (Husband)","s":"ትግስት ሀብቴ (BIC-0102)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0102":{"n":"ትግስት ሀብቴ","g":"ሴት","a":22,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0940931712","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-1)","f":"FAM-26","r":"ሚስት (Wife)","s":"አንድነት በላቸው አበጀ (BIC-0101)","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0103":{"n":"አደቶ ገብሬ","g":"ሴት","a":44,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0938210696","d":"ምዕመን","m":"ያገባች-(ወ-3-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":3,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0104":{"n":"አሸብር ደሳለኝ","g":"ወንድ","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0936125026","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0105":{"n":"መሰረት የቦ ሻዊ","g":"ወንድ","a":24,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0901684216","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-)","f":"FAM-41","r":"ባለትዳር (የትዳር አጋር ያልተመዘገበ/ያልተገናኘ)","s":"","sn":2,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"የድሮ ቤተሰብ ቁ: 27 (የትዳር አጋር ዝርዝር ውስጥ አልተገኘም)"},
+            "BIC-0106":{"n":"ፍቅሩ አበበ አዶ","g":"ወንድ","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0905555856","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0107":{"n":"ምህረት ቆጭቶ ገ/ስላሴ","g":"ሴት","a":23,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0986446544","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"FAM-27","r":"ሚስት (Wife)","s":"ታጋይ ዘውዴ ወ/ማርያም (BIC-0108)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0108":{"n":"ታጋይ ዘውዴ ወ/ማርያም","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0986446544","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-2)","f":"FAM-27","r":"ባል (Husband)","s":"ምህረት ቆጭቶ ገ/ስላሴ (BIC-0107)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0109":{"n":"አስናቀች አንቦ","g":"ሴት","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0903260279","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0110":{"n":"ሀብታሙ አለሙ አዶ","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0932079819","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0111":{"n":"አባተ አጋራሻ አንቦ","g":"ወንድ","a":28,"ad":"ሚዛን-","k":"ህብረት","p":"0903308114","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0113":{"n":"አድሱ አደመ","g":"ወንድ","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0904534738","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-2)","f":"FAM-28","r":"ባል (Husband)","s":"ትዝታ ደረሰ (BIC-0114)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0114":{"n":"ትዝታ ደረሰ","g":"ሴት","a":27,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0964496029","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"FAM-28","r":"ሚስት (Wife)","s":"አድሱ አደመ (BIC-0113)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0115":{"n":"ዮሐንስ ለገሰ","g":"ወንድ","a":45,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0910699815","d":"መሪ","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-29","r":"ባል (Husband)","s":"አረጉ  ውልታጄ (BIC-0116)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0116":{"n":"አረጉ  ውልታጄ","g":"ሴት","a":30,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0923365717","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-29","r":"ሚስት (Wife)","s":"ዮሐንስ ለገሰ (BIC-0115)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0117":{"n":"አልማዝ በዛብህ","g":"ሴት","a":28,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0904253102","d":"ኳዬር","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-30","r":"ሚስት (Wife)","s":"ብረሀኑ የቮሆ (BIC-0118)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0118":{"n":"ብረሀኑ የቮሆ","g":"ወንድ","a":40,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0979342084","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-30","r":"ባል (Husband)","s":"አልማዝ በዛብህ (BIC-0117)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0119":{"n":"መለሰ አደመ","g":"ወንድ","a":40,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0907553197","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-3)","f":"FAM-31","r":"ባል (Husband)","s":"አዛለች አንቦ (BIC-0120)","sn":1,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0120":{"n":"አዛለች አንቦ","g":"ሴት","a":35,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0936383897","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-3)","f":"FAM-31","r":"ሚስት (Wife)","s":"መለሰ አደመ (BIC-0119)","sn":1,"dg":3,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0121":{"n":"ሳጅን አሳመነች በላቸው","g":"ሴት","a":30,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0916332275","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-32","r":"ሚስት (Wife)","s":"ማሞ መንገሻ (BIC-0122)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0122":{"n":"ማሞ መንገሻ","g":"ወንድ","a":32,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0922384916","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-32","r":"ባል (Husband)","s":"ሳጅን አሳመነች በላቸው (BIC-0121)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0123":{"n":"ሰላማዊት ደምሴ","g":"ሴት","a":25,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0982562304","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0124":{"n":"ብርቅነሽ ብረሀኑ","g":"ሴት","a":20,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0907428445","d":"ምዕመን","m":"ሴት 1","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0125":{"n":"ክፍሌ ገ/ማርያም","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0917159494","d":"ምዕመን","m":"ያገባች-(ወ-3-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":3,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0126":{"n":"ሙሉነሽ መንገሻ","g":"ሴት","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-4)","f":"FAM-40","r":"ሚስት (Wife)","s":"መስፍን መሮ (BIC-0078)","sn":2,"dg":4,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0127":{"n":"ዘላለም ጌታቸው","g":"ወንድ","a":28,"ad":"ሚዛን-","k":"ህብረት","p":"0983202510","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-4)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":4,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0128":{"n":"አስራት አቲሞ","g":"ወንድ","a":26,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0912460468","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0129":{"n":"አንተነህ ዘውዴ","g":"ወንድ","a":29,"ad":"ሚዛን-ቦጃ","k":"ህብረት","p":"0976452826","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0130":{"n":"ሀና ገዛሄኝ","g":"ሴት","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0972453642","d":"ኳዬር","m":"ያገባች-(ወ-2-ሴ-2)","f":"FAM-42","r":"ባለትዳር (የትዳር አጋር ያልተመዘገበ/ያልተገናኘ)","s":"","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":"የድሮ ቤተሰብ ቁ: 33 (የትዳር አጋር ዝርዝር ውስጥ አልተገኘም)"},
+            "BIC-0131":{"n":"ኑርቱ አለሙ","g":"ሴት","a":35,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"321214981","d":"ምዕመን","m":"ያገባች-(ወ-5-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":5,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር (321214981) 10 አሃዝ አይደለም"},
+            "BIC-0132":{"n":"ጠጋብ ታደሰ","g":"ወንድ","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0936098149","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-38","r":"ባል (Husband)","s":"ተግሰት ጠላዉን ዳባ (BIC-0061)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0134":{"n":"ኤደን መኮንን ደነቀ","g":"ሴት","a":26,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0953222040","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0135":{"n":"ታምራት መስፍን ባሮ","g":"ወንድ","a":30,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0910269546","d":"ምዕመን","m":"ያገባ-(ወ-1-ሴ-2)","f":"FAM-33","r":"ባል (Husband)","s":"ሜሮን አለሙ መሮ (BIC-0136)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0136":{"n":"ሜሮን አለሙ መሮ","g":"ሴት","a":27,"ad":"ሚዛን-ኖህ መንደር","k":"ህብረት","p":"0955640837","d":"ምዕመን","m":"ያገባች-(ወ-1-ሴ-2)","f":"FAM-33","r":"ሚስት (Wife)","s":"ታምራት መስፍን ባሮ (BIC-0135)","sn":1,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0139":{"n":"ራሄል ብርሃኑ","g":"ሴት","a":25,"ad":"ሚዛን-","k":"ህብረት","p":"","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0140":{"n":"ፍቃዱ ቆጭቶ","g":"ሴት","a":25,"ad":"ሚዛን-","k":"","p":"","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"","ex":"","nt":"ስልክ ቁጥር አልተሞላም | የምዝገባ ቀን አልተሞላም"},
+            "BIC-0141":{"n":"ምሰራች ተሾመ","g":"ሴት","a":22,"ad":"ሚዛን","k":"","p":"","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0142":{"n":"መሰረት አበራ","g":"ሴት","a":36,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"9393202","d":"ምዕመን","m":"2","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር (9393202) 10 አሃዝ አይደለም"},
+            "BIC-0143":{"n":"የሻረጊቱ ጌትነት","g":"ሴት","a":31,"ad":"ሚዛን-ስታዲዬም ጀርባ","k":"ህብረት","p":"0952420675","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0144":{"n":"አክሊሉ አባተ","g":"ወንድ","a":38,"ad":"ሚዛን-","k":"ህብረት","p":"0931014720","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0145":{"n":"ቀለሟ በላቸው","g":"ሴት","a":35,"ad":"ሚዛን-","k":"ህብረት","p":"0902841193","d":"ምዕመን","m":"","f":"","r":"ያልተገለጸ","s":"","sn":0,"dg":0,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0147":{"n":"አሳየ ታደሰ","g":"ወንድ","a":29,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0944887722","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-2)","f":"FAM-34","r":"ባል (Husband)","s":"ፍቅራለም ክፋለም (BIC-0148)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0148":{"n":"ፍቅራለም ክፋለም","g":"ሴት","a":28,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-2)","f":"FAM-34","r":"ሚስት (Wife)","s":"አሳየ ታደሰ (BIC-0147)","sn":2,"dg":2,"rg":"2026-09-11","ex":"2027-09-11","nt":"ስልክ ቁጥር አልተሞላም"},
+            "BIC-0149":{"n":"ሰላም ወ/ዮሐንስ ኪዱ","g":"ሴት","a":22,"ad":"ሚዛን-","k":"ህብረት","p":"0907251524","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-35","r":"ሚስት (Wife)","s":"ቡዛየሁ ቃኒቶ ሃይሌ (BIC-0150)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0150":{"n":"ቡዛየሁ ቃኒቶ ሃይሌ","g":"ወንድ","a":25,"ad":"ሚዛን-","k":"ህብረት","p":"0914930289","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-35","r":"ባል (Husband)","s":"ሰላም ወ/ዮሐንስ ኪዱ (BIC-0149)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0151":{"n":"እጅጉ መሀመድ","g":"ወንድ","a":29,"ad":"ሚዛን-ቦጃ","k":"ህብረት","p":"0932005038","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"","r":"ባለትዳር (ብቻውን/ብቻዋን የተመዘገበ)","s":"","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0153":{"n":"ወንድማገኝ ገረመው","g":"ወንድ","a":27,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0938185160","d":"ምዕመን","m":"ያገባ-(ወ-2-ሴ-1)","f":"FAM-36","r":"ባል (Husband)","s":"ፀጌ ዘማቸ (BIC-0154)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""},
+            "BIC-0154":{"n":"ፀጌ ዘማቸ","g":"ሴት","a":26,"ad":"ሚዛን-የምስራች","k":"ህብረት","p":"0938716086","d":"ምዕመን","m":"ያገባች-(ወ-2-ሴ-1)","f":"FAM-36","r":"ሚስት (Wife)","s":"ወንድማገኝ ገረመው (BIC-0153)","sn":2,"dg":1,"rg":"2026-09-11","ex":"2027-09-11","nt":""}
+        };
+
+        // Merge with any live-synced Google Sheet members stored in localStorage
+        let membersRegistry = Object.assign({}, EMBEDDED_MEMBERS, JSON.parse(localStorage.getItem('tkw_synced_members') || '{}'));
+        let loggedMemberId = localStorage.getItem('tkw_logged_member') || null;
+
+        // ==================== 2. HYMNS, SERMONS, ANNOUNCEMENTS & PRAYERS DATA ====================
+        const hymnsData = [
+            {
+                id: 1,
+                title: "የተሻለ ኪዳን ዋስ ኢየሱስ",
+                category: "ምስጋና",
+                lyrics: `የተሻለ ኪዳን ዋስ የሆንክልን ኢየሱስ\nበደምህ ፈሳሽነት ወደ አብ ያቀረብከን (፪x)\nየቀደመው መጋረጃ ተቀዷል በመስቀልህ\nዛሬ በድፍረት ገብተናል ወደ ቅድስተ ቅዱሳንህ\n\nአዝማች፦\nክብር ላንተ ይሁን የኪዳናችን ዋስ\nበፍቅርህ ስለዋጀኸን ስምህ ይወደስ (፪x)\n\nተስፋችን ጽኑ ነው በቃልህ ተመሥርቷል\nየዘላለም ሊቀ ካህን በሰማይ ቆሞልናል\nአንተ ካለህልን ማን ይቃወመናል\nበተሻለው ኪዳን ሕይወት ተሰጥቶናል`
+            },
+            {
+                id: 2,
+                title: "ታላቅ ነህ አንተ እግዚአብሔር",
+                category: "ምስጋና",
+                lyrics: `ታላቅ ነህ አንተ እግዚአብሔር\nፍጥረት ሁሉ የሚሰግድልህ\nበሰማይ በምድር ላይ\nስምህ ይክበር ለዘላለም (፪x)\n\nአዝማች፦\nሃሌሉያ እንላለን ስምህን እንባርካለን\nበፊትህ እንሰግዳለን ጌታ ሆይ ታላቅ ነህ (፪x)`
+            },
+            {
+                id: 3,
+                title: "በደምህ ታጥቤ ንጹሕ ሆኛለሁ",
+                category: "ንስሐ",
+                lyrics: `በደምህ ታጥቤ ንጹሕ ሆኛለሁ\nበመስቀልህ ፍቅር ሕይወት አግኝቻለሁ\nኃጢአቴን ይቅር ብለህ ልጅህ አድርገኸኛል\nበፊትህ እንድቆም ጸጋህ አብቅቶኛል (፪x)\n\nአዝማች፦\nተመስገን ኢየሱሴ የነፍሴ መድኃኒት\nበፍቅርህ ስለዋጀኸኝ ከዘላለም ሞት (፪x)`
+            },
+            {
+                id: 4,
+                title: "ቅርብ ነህ ለሚጠሩህ",
+                category: "ጸሎት",
+                lyrics: `ቅርብ ነህ ለሚጠሩህ በእውነት ለሚፈልጉህ\nየልባቸውን ጩኸት ፈጥነህ ለምትመልስ (፪x)\n\nአዝማች፦\nእንባዬን ታብሳለህ ጸሎቴን ትሰማለህ\nበመከራዬ ቀን መጠጊያ ትሆነኛለህ (፪x)`
+            },
+            {
+                id: 5,
+                title: "ምስጋና ይገባሃል የሰራዊት ጌታ",
+                category: "ምስጋና",
+                lyrics: `ምስጋና ይገባሃል የሰራዊት ጌታ\nበጠዋት በማታ ስምህ ይጠራ (፪x)\nቸርነትህ ብዙ ምሕረትህ የበዛ\nሕዝብህን የዋጀህ የዓለም ሁሉ ቤዛ\n\nአዝማች፦\nእልል በሉለት ለንጉሥ ኢየሱስ\nበደስታ ዘምሩ ስሙን አወድሱ (፪x)`
+            },
+            {
+                id: 6,
+                title: "መንፈስ ቅዱስ ና ሙላን",
+                category: "ጸሎት",
+                lyrics: `መንፈስ ቅዱስ ና ሙላን በኃይልህ ጎብኘን\nየተጠማች ነፍሳችን በአንተ ትረካለች (፪x)\n\nአዝማች፦\nእንደ ዝናብ ውረድ በጉባኤያችን ላይ\nልባችን ይታደስ በሰማያዊ ኃይል (፪x)`
+            },
+            {
+                id: 7,
+                title: "ማረኝ አምላኬ ሆይ",
+                category: "ንስሐ",
+                lyrics: `ማረኝ አምላኬ ሆይ እንደ ቸርነትህ\nበደሌን ደምስሰው እንደ ምሕረትህ (፪x)\nፊትህን አትመልስ ከእኔ ከባሪያህ\nየተሰበረ ልብ አንተ አትንቅምና\n\nአዝማች፦\nንጹሕ ልብን ፍጠርልኝ አቤቱ በውስጤ\nየቀናውን መንፈስ አድስ በሕይወቴ (፪x)`
+            },
+            {
+                id: 8,
+                title: "እግዚአብሔር እረኛዬ ነው",
+                category: "ምስጋና",
+                lyrics: `እግዚአብሔር እረኛዬ ነው የሚያሳጣኝ የለም\nበለመለመ መስክ ያሳርፈኛል ሁልጊዜም (፪x)\nወደ ዕረፍት ውኃ ዘንድ ይመራኛል በፍቅር\nነፍሴን ይመልሳታል በጽድቁ መንገድ እንድኖር\n\nአዝማች፦\nበሞት ጥላ መካከል እንኳ ብሄድ አልፈራም\nአንተ ከእኔ ጋር ነህና በትርህ ያጽናናኛል (፪x)`
+            }
+        ];
+
+        const sermonsData = [
+            {
+                id: 1,
+                title: "የተሻለ ኪዳን እና የክርስቶስ ዋስትና",
+                speaker: "ዋና መጋቢ",
+                date: "ኅዳር 13 ቀን 2019 ዓ.ም",
+                scripture: "ዕብራውያን 7:22-25",
+                summary: "ኢየሱስ ክርስቶስ ለሚሻል ኪዳን ዋስ ሆኖልናል። የሰው ድካም ሳይሆን የእርሱ ዘላለማዊ ክህነት የሕይወታችን መሠረት ነው።",
+                points: [
+                    "1. አዲሱ ኪዳን በክርስቶስ የማይለወጥ ቃል ላይ የተመሠረተ ነው።",
+                    "2. ኢየሱስ ዘወትር ስለ እኛ የሚማልድ ሕያው ሊቀ ካህን ነው።",
+                    "3. በእርሱ ወደ እግዚአብሔር የምንቀርብ ሁሉ ፍጹም ድነትን አግኝተናል።"
+                ]
+            },
+            {
+                id: 2,
+                title: "በእምነት መጽናት በፈተና ጊዜ",
+                speaker: "መጋቢ ዳዊት ተስፋዬ",
+                date: "ኅዳር 6 ቀን 2019 ዓ.ም",
+                scripture: "ያዕቆብ 1:2-4",
+                summary: "በክርስትና ሕይወት ውስጥ የሚገጥሙን ፈተናዎች እምነታችንን የሚያጠነክሩና ወደ መንፈሳዊ ብስለት የሚያደርሱ ናቸው።",
+                points: [
+                    "1. ፈተናን እንደ ሙሉ ደስታ መቁጠር የእምነት እይታ ውጤት ነው።",
+                    "2. የእምነት መፈተን ትዕግሥትን ያስገኛል።",
+                    "3. ከእግዚአብሔር ጥበብን በእምነት መለመን ይገባል።"
+                ]
+            }
+        ];
+
+        const defaultAnnouncements = [
+            {
+                title: "የምዕመናን ዲጂታል መታወቂያ ምዝገባ",
+                date: "ወቅታዊ",
+                body: "ስልክ ቁጥራችሁ ያልተሞላ ወይም መታወቂያችሁ ማደሻው የደረሰ ምዕመናን በሚዛን ኮንደሚኒየም ፊት ለፊት በሚገኘው ጽሕፈት ቤት ቀርባችሁ አስተካክሉ።"
+            },
+            {
+                title: "የ3 ቀን ልዩ የጾምና የጸሎት ጉባኤ",
+                date: "በቅርብ ቀን",
+                body: "«የተሻለ ኪዳን በረከቶች» በሚል መሪ ቃል ልዩ ጉባኤ ስለሚኖረን ሁላችሁም እንድትገኙ ተጋብዛችኋል።"
+            }
+        ];
+
+        const defaultPrayers = [
+            {
+                id: 1,
+                name: "እህት ትዕግሥት",
+                category: "ፈውስ እና ጤና",
+                text: "እናቴ በህክምና ላይ ስለምትገኝ እግዚአብሔር ሙሉ ፈውስን እንዲሰጣት አብራችሁ ጸልዩልኝ።",
+                time: "ከ2 ሰዓት በፊት",
+                count: 24
+            },
+            {
+                id: 2,
+                name: "አንድ ወንድም",
+                category: "ሥራ እና ትምህርት",
+                text: "የሚዛን-ቴፒ ዩኒቨርሲቲ ትምህርቴን በሰላም እንዳጠናቅቅና መልካም የሥራ በር እንዲከፈትልኝ ጸልዩልኝ።",
+                time: "ከ5 ሰዓት በፊት",
+                count: 31
+            }
+        ];
+
+        let announcementsList = JSON.parse(localStorage.getItem('tkw_announcements')) || defaultAnnouncements;
+        let prayersList = JSON.parse(localStorage.getItem('tkw_prayers')) || defaultPrayers;
+        let prayedIds = JSON.parse(localStorage.getItem('tkw_prayed_ids') || '[]');
+        let favoriteHymns = JSON.parse(localStorage.getItem('tkw_fav_hymns') || '[1, 2]');
+        let currentHymnCategory = 'ሁሉም';
+        let activeHymnId = null;
+        let lyricFontSize = 18;
+
+        // ==================== 3. ID NORMALIZATION & LOGIN GATE ====================
+        function normalizeMemberId(raw) {
+            if (!raw) return '';
+            let clean = raw.trim().toUpperCase().replace(/\s+/g, '-');
+            // Convert BIC0001 -> BIC-0001
+            if (/^BIC\d+$/.test(clean)) {
+                clean = 'BIC-' + clean.slice(3);
+            }
+            // Pad numeric part if e.g. BIC-1 -> BIC-0001
+            const match = clean.match(/^BIC-(\d+)$/);
+            if (match) {
+                clean = 'BIC-' + match[1].padStart(4, '0');
+            }
+            return clean;
+        }
+
+        function quickFillAdmin() {
+            const input = document.getElementById('member-id-input');
+            input.value = 'ADMIN-2026';
+            input.focus();
+        }
+
+        function handleMemberLogin(e) {
+            e.preventDefault();
+            const rawInput = document.getElementById('member-id-input').value;
+            const normalized = normalizeMemberId(rawInput);
+            const errorBox = document.getElementById('login-error-box');
+
+            if (normalized === 'ADMIN-2026' || normalized === 'ADMIN2026') {
+                errorBox.classList.add('hidden');
+                loggedMemberId = 'ADMIN-2026';
+                localStorage.setItem('tkw_logged_member', loggedMemberId);
+                enterApp();
+                showToast('እንኳን በደህና መጡ አስተዳዳሪ (Admin)!');
+                return;
+            }
+
+            if (membersRegistry[normalized]) {
+                errorBox.classList.add('hidden');
+                loggedMemberId = normalized;
+                localStorage.setItem('tkw_logged_member', loggedMemberId);
+                enterApp();
+                showToast(`ሰላም ${membersRegistry[normalized].n}!`);
+            } else {
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function logoutMember() {
+            localStorage.removeItem('tkw_logged_member');
+            loggedMemberId = null;
+            document.getElementById('main-app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('member-id-input').value = '';
+            document.getElementById('login-error-box').classList.add('hidden');
+        }
+
+        // ==================== 4. ID EXPIRY STATUS COMPUTATION ====================
+        function computeIdStatus(expDateStr) {
+            if (!expDateStr) {
+                return {
+                    label: 'ቀን አልተሞላም',
+                    badgeClass: 'bg-slate-500/30 text-slate-200 border-slate-400/40',
+                    pillClass: 'bg-slate-100 text-slate-700'
+                };
+            }
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const exp = new Date(expDateStr);
+            if (isNaN(exp.getTime())) {
+                return {
+                    label: 'ቀን አልተሞላም',
+                    badgeClass: 'bg-slate-500/30 text-slate-200 border-slate-400/40',
+                    pillClass: 'bg-slate-100 text-slate-700'
+                };
+            }
+            const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) {
+                return {
+                    label: '❌ ጊዜው አልፏል (Expired)',
+                    badgeClass: 'bg-rose-500/25 text-rose-200 border-rose-400/50',
+                    pillClass: 'bg-rose-50 text-rose-700'
+                };
+            } else if (diffDays <= 30) {
+                return {
+                    label: `⚠️ ማደሻው ደርሷል (${diffDays} ቀን)`,
+                    badgeClass: 'bg-amber-500/25 text-amber-200 border-amber-400/50',
+                    pillClass: 'bg-amber-50 text-amber-800'
+                };
+            } else {
+                return {
+                    label: '✔ የታደሰ (Active)',
+                    badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+                    pillClass: 'bg-emerald-50 text-emerald-700'
+                };
+            }
+        }
+
+        // ==================== 5. POPULATE APP FOR LOGGED-IN USER ====================
+        function enterApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.remove('hidden');
+
+            const savedSheetUrl = localStorage.getItem('tkw_sheet_api_url') || '';
+            document.getElementById('google-sheet-url-input').value = savedSheetUrl;
+
+            const isAdmin = loggedMemberId === 'ADMIN-2026';
+
+            if (isAdmin) {
+                document.getElementById('sidebar-avatar').textContent = 'ADM';
+                document.getElementById('sidebar-user-name').textContent = 'የቤተክርስቲያን አስተዳዳሪ';
+                document.getElementById('sidebar-user-id').textContent = 'ADMIN-2026';
+                document.getElementById('mobile-header-id').textContent = 'ADMIN';
+                document.getElementById('desktop-profile-label').textContent = 'መዝገብ (Admin)';
+
+                document.getElementById('home-id-badge').textContent = 'ADMIN-2026';
+                document.getElementById('home-dept-badge').textContent = 'አስተዳዳሪ';
+                document.getElementById('home-status-pill').textContent = `${Object.keys(membersRegistry).length} አባላት`;
+                document.getElementById('home-welcome-name').textContent = 'ሰላም አስተዳዳሪ!';
+
+                document.getElementById('member-profile-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                const member = membersRegistry[loggedMemberId];
+                if (!member) {
+                    logoutMember();
+                    return;
+                }
+
+                const statusInfo = computeIdStatus(member.ex);
+                const initials = member.n.split(' ').slice(0, 2).map(w => w[0]).join('') || 'ምዕ';
+
+                // Sidebar & Header
+                document.getElementById('sidebar-avatar').textContent = initials;
+                document.getElementById('sidebar-user-name').textContent = member.n;
+                document.getElementById('sidebar-user-id').textContent = loggedMemberId;
+                document.getElementById('mobile-header-id').textContent = loggedMemberId;
+                document.getElementById('desktop-profile-label').textContent = 'መታወቂያ (Profile)';
+
+                // Home Banner
+                document.getElementById('home-id-badge').textContent = loggedMemberId;
+                document.getElementById('home-dept-badge').textContent = member.d || 'ምዕመን';
+                const homePill = document.getElementById('home-status-pill');
+                homePill.textContent = statusInfo.label;
+                homePill.className = `text-xs font-bold px-2.5 py-1 rounded-full ${statusInfo.pillClass}`;
+                document.getElementById('home-welcome-name').textContent = `ሰላም ${member.n}!`;
+
+                // Digital ID Card
+                document.getElementById('member-profile-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+
+                document.getElementById('id-card-initials').textContent = initials;
+                document.getElementById('id-card-code').textContent = loggedMemberId;
+                document.getElementById('id-card-fullname').textContent = member.n;
+                document.getElementById('id-card-dept').textContent = member.d || 'ምዕመን';
+                document.getElementById('id-card-reg').textContent = member.rg || 'አልተሞላም';
+                document.getElementById('id-card-exp').textContent = member.ex || 'አልተሞላም';
+
+                const cardBadge = document.getElementById('id-card-status-badge');
+                cardBadge.textContent = statusInfo.label;
+                cardBadge.className = `px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 ${statusInfo.badgeClass}`;
+
+                // Registry Warning Box
+                const noteAlert = document.getElementById('profile-registry-note-alert');
+                if (member.nt && member.nt.trim() !== '') {
+                    noteAlert.classList.remove('hidden');
+                    document.getElementById('profile-registry-note-text').textContent = member.nt;
+                } else {
+                    noteAlert.classList.add('hidden');
+                }
+
+                // Personal Info Card
+                document.getElementById('prof-gender').textContent = member.g || '-';
+                document.getElementById('prof-age').textContent = member.a ? `${member.a} ዓመት` : '-';
+                const phoneEl = document.getElementById('prof-phone');
+                if (!member.p) {
+                    phoneEl.innerHTML = `<span class="text-rose-600 text-xs">⚠️ አልተሞላም</span>`;
+                } else if (member.p.length !== 10) {
+                    phoneEl.innerHTML = `<span class="text-amber-700">${member.p} ⚠️</span>`;
+                } else {
+                    phoneEl.textContent = member.p;
+                }
+                document.getElementById('prof-address').textContent = member.ad || 'አልተገለጸም';
+                document.getElementById('prof-kebele').textContent = member.k || 'አልተገለጸም';
+
+                // Family & Household Card
+                document.getElementById('prof-marital').textContent = member.m || 'ያልተገለጸ';
+                document.getElementById('prof-fam-id').textContent = member.f || 'የለም';
+                document.getElementById('prof-fam-role').textContent = member.r || 'ያልተገለጸ';
+
+                const spouseEl = document.getElementById('prof-spouse');
+                const spousePhoneRow = document.getElementById('prof-spouse-phone-row');
+                if (member.s) {
+                    spouseEl.textContent = member.s;
+                    const spMatch = member.s.match(/\((BIC-\d+)\)/);
+                    if (spMatch && membersRegistry[spMatch[1]] && membersRegistry[spMatch[1]].p) {
+                        spousePhoneRow.classList.remove('hidden');
+                        document.getElementById('prof-spouse-phone').textContent = membersRegistry[spMatch[1]].p;
+                    } else {
+                        spousePhoneRow.classList.add('hidden');
+                    }
+                } else {
+                    spouseEl.textContent = 'የለም / አልተገናኘም';
+                    spousePhoneRow.classList.add('hidden');
+                }
+
+                const sons = Number(member.sn) || 0;
+                const daughters = Number(member.dg) || 0;
+                const totalKids = sons + daughters;
+                document.getElementById('prof-children').textContent = totalKids > 0
+                    ? `ወንድ፦ ${sons}፣ ሴት፦ ${daughters} (ድምር፦ ${totalKids})`
+                    : '0';
+
+                // Pre-fill prayer author name with member's name
+                document.getElementById('prayer-author').value = member.n;
+            }
+
+            // Load Member Notes & Render Sections
+            loadMemberNotes();
+            renderAnnouncements();
+            renderHymns();
+            renderSermons();
+            renderPrayers();
+            lucide.createIcons();
+        }
+
+        // ==================== 6. ADMIN DASHBOARD RENDERING ====================
+        function renderAdminDashboard() {
+            const allEntries = Object.entries(membersRegistry);
+            const total = allEntries.length;
+            let male = 0, female = 0, servers = 0, warnings = 0;
+
+            allEntries.forEach(([id, m]) => {
+                if (m.g === 'ወንድ') male++;
+                if (m.g === 'ሴት') female++;
+                if (m.d && m.d !== 'ምዕመን') servers++;
+                if (m.nt && m.nt.trim() !== '') warnings++;
+            });
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-gender').textContent = `${male} / ${female}`;
+            document.getElementById('stat-servers').textContent = servers;
+            document.getElementById('stat-warnings').textContent = warnings;
+
+            renderAdminMemberTable();
+        }
+
+        function renderAdminMemberTable() {
+            const q = document.getElementById('admin-member-search').value.trim().toLowerCase();
+            const filter = document.getElementById('admin-member-filter').value;
+            const container = document.getElementById('admin-members-list');
+
+            const filtered = Object.entries(membersRegistry).filter(([id, m]) => {
+                const matchText = id.toLowerCase().includes(q) ||
+                    (m.n && m.n.toLowerCase().includes(q)) ||
+                    (m.p && m.p.includes(q)) ||
+                    (m.ad && m.ad.toLowerCase().includes(q)) ||
+                    (m.d && m.d.toLowerCase().includes(q));
+                if (!matchText) return false;
+
+                if (filter === 'ACTIVE') return computeIdStatus(m.ex).label.includes('የታደሰ');
+                if (filter === 'EXPIRING') return !computeIdStatus(m.ex).label.includes('የታደሰ');
+                if (filter === 'MISSING_PHONE') return Boolean(m.nt && m.nt.trim() !== '');
+                if (filter === 'SERVERS') return m.d && m.d !== 'ምዕመን';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="py-6 text-center text-xs text-slate-500">ምንም የተገኘ ምዕመን የለም።</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(([id, m]) => {
+                const st = computeIdStatus(m.ex);
+                return `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-navy-800 text-gold-400">${id}</span>
+                                <span class="font-bold text-sm text-slate-900">${m.n}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold-100 text-navy-900 font-semibold">${m.d || 'ምዕመን'}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">
+                                ${m.g} • ${m.a} ዓመት • ${m.ad || '-'} (${m.k || '-'}) • ስልክ፦ <span class="font-mono">${m.p || 'የለም'}</span>
+                            </p>
+                            ${m.nt ? `<p class="text-[11px] text-amber-700 mt-0.5">⚠️ ${m.nt}</p>` : ''}
+                        </div>
+                        <span class="self-start sm:self-center text-[11px] font-bold px-2.5 py-1 rounded-full ${st.pillClass} shrink-0">
+                            ${st.label}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveAdminAnnouncement(e) {
+            e.preventDefault();
+            const title = document.getElementById('admin-ann-title').value.trim();
+            const body = document.getElementById('admin-ann-body').value.trim();
+            if (!title || !body) return;
+
+            announcementsList.unshift({ title, date: 'አዲስ', body });
+            localStorage.setItem('tkw_announcements', JSON.stringify(announcementsList));
+            document.getElementById('admin-ann-title').value = '';
+            document.getElementById('admin-ann-body').value = '';
+            renderAnnouncements();
+            showToast('አዲስ ማስታወቂያ ተለጥፏል!');
+        }
+
+        // ==================== 7. GOOGLE SHEETS LIVE SYNC ====================
+        function saveAndSyncSheetUrl() {
+            const url = document.getElementById('google-sheet-url-input').value.trim();
+            localStorage.setItem('tkw_sheet_api_url', url);
+            if (!url) {
+                showToast('የGoogle Sheet ሊንክ ባዶ ነው፤ አሁን ያሉት 144 መዝገቦች እየሠሩ ናቸው።');
+                return;
+            }
+            syncFromGoogleSheet(true);
+        }
+
+        async function syncFromGoogleSheet(manual = false) {
+            const url = localStorage.getItem('tkw_sheet_api_url');
+            if (!url) return;
+
+            const indicator = document.getElementById('sheet-sync-indicator');
+            if (indicator) indicator.textContent = 'በማደስ ላይ...';
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+                    localStorage.setItem('tkw_synced_members', JSON.stringify(data));
+                    membersRegistry = Object.assign({}, EMBEDDED_MEMBERS, data);
+                    const count = Object.keys(membersRegistry).length;
+                    if (indicator) indicator.textContent = `✔ ${count} አባላት ተዘምነዋል`;
+                    document.getElementById('login-registry-count').innerHTML = `<i data-lucide="database" class="w-3.5 h-3.5 text-gold-600"></i> ${count} የተመዘገቡ አባላት`;
+                    if (loggedMemberId) enterApp();
+                    if (manual) showToast(`በተሳካ ሁኔታ ${count} መዝገቦች ከGoogle Sheet ታድሰዋል!`);
+                }
+            } catch (err) {
+                if (indicator) indicator.textContent = 'የመስመር ግንኙነት አልተሳካም';
+                if (manual) showToast('ከGoogle Sheet ማምጣት አልተቻለም፤ ሊንኩን ያረጋግጡ።');
+            }
+        }
+
+        function copyGoogleAppsScriptCode() {
+            const scriptText = `function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var rows = sheet.getDataRange().getValues();
+  var registry = {};
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i];
+    var id = String(r[0] || '').trim().toUpperCase();
+    var name = String(r[1] || '').trim();
+    if (!id || !name) continue;
+    registry[id] = {
+      n: name,
+      g: String(r[2] || ''),
+      a: Number(r[3] || 0),
+      ad: String(r[4] || ''),
+      k: String(r[5] || ''),
+      p: String(r[6] || ''),
+      d: String(r[7] || 'ምዕመን'),
+      m: String(r[8] || ''),
+      f: String(r[9] || ''),
+      r: String(r[10] || ''),
+      s: String(r[11] || ''),
+      sn: Number(r[12] || 0),
+      dg: Number(r[13] || 0),
+      rg: r[14] ? Utilities.formatDate(new Date(r[14]), "EAT", "yyyy-MM-dd") : "",
+      ex: r[15] ? Utilities.formatDate(new Date(r[15]), "EAT", "yyyy-MM-dd") : "",
+      nt: String(r[17] || '')
+    };
+  }
+  return ContentService.createTextOutput(JSON.stringify(registry))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+            copyText(scriptText, 'የGoogle Apps Script ኮድ ተቀድቷል!');
+        }
+
+        function toggleScriptGuide() {
+            document.getElementById('script-setup-guide').classList.toggle('hidden');
+        }
+
+        // ==================== 8. NAVIGATION & UI HELPERS ====================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tab}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-desktop').forEach(btn => {
+                if (btn.dataset.nav === tab) {
+                    btn.className = 'nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-bold bg-navy-800 text-gold-400 transition';
+                } else {
+                    btn.className = 'nav-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-200 hover:bg-navy-800/60 transition';
+                }
+            });
+
+            document.querySelectorAll('.nav-mobile').forEach(btn => {
+                if (btn.dataset.nav === tab) {
+                    btn.className = 'nav-mobile flex flex-col items-center justify-center gap-1 text-navy-800 font-bold';
+                } else {
+                    btn.className = 'nav-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function copyText(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg || 'ተቀድቷል!');
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function copyDailyVerse() {
+            const v = document.getElementById('daily-verse-text').textContent.trim();
+            const r = document.getElementById('daily-verse-ref').textContent.trim();
+            copyText(`${v}\n${r}\n— የተሻለ ኪዳን ዋስ አለማቀፍ ቤተክርስቲያን`, 'የዕለቱ ቃል ተቀድቷል!');
+        }
+
+        // ==================== 9. RENDER ANNOUNCEMENTS, HYMNS, SERMONS, PRAYERS ====================
+        function renderAnnouncements() {
+            const el = document.getElementById('announcements-list');
+            el.innerHTML = announcementsList.map(a => `
+                <div class="border-l-4 border-gold-500 pl-3.5 py-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm text-slate-900">${a.title}</h4>
+                        <span class="text-[11px] font-bold text-gold-600 shrink-0">${a.date}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${a.body}</p>
+                </div>
+            `).join('');
+        }
+
+        function setHymnCategory(cat) {
+            currentHymnCategory = cat;
+            document.querySelectorAll('.hymn-cat-btn').forEach(btn => {
+                if (btn.dataset.hymnCat === cat) {
+                    btn.className = 'hymn-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-800 text-white shrink-0 transition flex items-center gap-1';
+                } else {
+                    btn.className = 'hymn-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-offwhite text-slate-700 border border-slate-200 shrink-0 transition flex items-center gap-1';
+                }
+            });
+            renderHymns();
+        }
+
+        function renderHymns() {
+            const q = document.getElementById('hymn-search').value.trim().toLowerCase();
+            const list = hymnsData.filter(h => {
+                const matchQ = h.title.toLowerCase().includes(q) || h.lyrics.toLowerCase().includes(q);
+                if (!matchQ) return false;
+                if (currentHymnCategory === 'ሁሉም') return true;
+                if (currentHymnCategory === 'የተወደዱ') return favoriteHymns.includes(h.id);
+                return h.category === currentHymnCategory;
+            });
+
+            document.getElementById('hymn-count-badge').textContent = `${list.length} መዝሙሮች`;
+            const container = document.getElementById('hymns-list');
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-3xl text-center text-sm text-slate-500 border border-slate-200">ምንም መዝሙር አልተገኘም።</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(h => {
+                const isFav = favoriteHymns.includes(h.id);
+                return `
+                    <div onclick="openHymnModal(${h.id})" class="cursor-pointer bg-white hover:bg-navy-50/40 rounded-3xl p-5 shadow-sm border border-slate-200/80 transition flex items-start justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-navy-50 text-navy-800">${h.category}</span>
+                            <h3 class="font-serif font-bold text-base text-slate-900">${h.title}</h3>
+                            <p class="text-xs text-slate-500 line-clamp-1">${h.lyrics.split('\n')[0]}...</p>
+                        </div>
+                        <button onclick="event.stopPropagation(); toggleFavoriteHymn(${h.id})" class="p-2.5 rounded-xl ${isFav ? 'bg-rose-50 text-rose-600' : 'bg-offwhite text-slate-400'} shrink-0">
+                            <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-current' : ''}"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFavoriteHymn(id) {
+            if (favoriteHymns.includes(id)) {
+                favoriteHymns = favoriteHymns.filter(x => x !== id);
+                showToast('ከተወደዱ መዝሙሮች ተወግዷል');
+            } else {
+                favoriteHymns.push(id);
+                showToast('ወደ ተወደዱ መዝሙሮች ተጨምሯል');
+            }
+            localStorage.setItem('tkw_fav_hymns', JSON.stringify(favoriteHymns));
+            renderHymns();
+            if (activeHymnId === id) {
+                const btn = document.getElementById('modal-fav-btn');
+                const isFav = favoriteHymns.includes(id);
+                btn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-rose-400 text-rose-400' : ''}"></i>`;
+                lucide.createIcons();
+            }
+        }
+
+        function openHymnModal(id) {
+            const h = hymnsData.find(x => x.id === id);
+            if (!h) return;
+            activeHymnId = id;
+            document.getElementById('modal-hymn-cat').textContent = h.category;
+            document.getElementById('modal-hymn-title').textContent = h.title;
+            document.getElementById('modal-hymn-lyrics').textContent = h.lyrics;
+            const isFav = favoriteHymns.includes(id);
+            document.getElementById('modal-fav-btn').innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-rose-400 text-rose-400' : ''}"></i>`;
+            document.getElementById('hymn-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeHymnModal() {
+            document.getElementById('hymn-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            activeHymnId = null;
+        }
+
+        function toggleModalFavorite() {
+            if (activeHymnId) toggleFavoriteHymn(activeHymnId);
+        }
+
+        function changeLyricFontSize(delta) {
+            lyricFontSize = Math.min(28, Math.max(14, lyricFontSize + delta));
+            document.getElementById('modal-hymn-lyrics').style.fontSize = `${lyricFontSize}px`;
+        }
+
+        function renderSermons() {
+            const el = document.getElementById('sermons-list');
+            el.innerHTML = sermonsData.map(s => `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-100 text-navy-900">${s.scripture}</span>
+                        <span class="text-xs text-slate-500">${s.date}</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-navy-900">${s.title}</h3>
+                    <p class="text-xs text-slate-500 font-semibold">${s.speaker}</p>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-offwhite p-4 rounded-2xl border border-slate-100">${s.summary}</p>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 pt-1">
+                        ${s.points.map(pt => `<li>${pt}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function loadMemberNotes() {
+            const key = `tkw_notes_${loggedMemberId || 'guest'}`;
+            document.getElementById('member-sermon-notes').value = localStorage.getItem(key) || '';
+        }
+
+        function saveMemberNotes(notify = false) {
+            const key = `tkw_notes_${loggedMemberId || 'guest'}`;
+            const val = document.getElementById('member-sermon-notes').value;
+            localStorage.setItem(key, val);
+            document.getElementById('note-save-badge').textContent = 'ተቀምጧል ✓';
+            if (notify) showToast('የስብከት ማስታወሻዎ ተቀምጧል!');
+        }
+
+        function setAnonymousPrayerName() {
+            document.getElementById('prayer-author').value = 'አንድ ወንድም / እህት';
+        }
+
+        function submitPrayer(e) {
+            e.preventDefault();
+            const author = document.getElementById('prayer-author').value.trim() || 'አንድ ወንድም / እህት';
+            const category = document.getElementById('prayer-category').value;
+            const text = document.getElementById('prayer-content').value.trim();
+            if (!text) return;
+
+            prayersList.unshift({
+                id: Date.now(),
+                name: author,
+                category,
+                text,
+                time: 'አሁን',
+                count: 1
+            });
+            localStorage.setItem('tkw_prayers', JSON.stringify(prayersList));
+            document.getElementById('prayer-content').value = '';
+            renderPrayers();
+            showToast('የጸሎት ርዕስዎ ተልኳል፤ ቤተክርስቲያን አብራ ትጸልያለች!');
+        }
+
+        function togglePray(id) {
+            const item = prayersList.find(p => p.id === id);
+            if (!item) return;
+            if (prayedIds.includes(id)) {
+                prayedIds = prayedIds.filter(x => x !== id);
+                item.count = Math.max(0, item.count - 1);
+            } else {
+                prayedIds.push(id);
+                item.count += 1;
+                showToast('አሜን! አብረው ስለጸለዩ እግዚአብሔር ይባርክዎ።');
+            }
+            localStorage.setItem('tkw_prayers', JSON.stringify(prayersList));
+            localStorage.setItem('tkw_prayed_ids', JSON.stringify(prayedIds));
+            renderPrayers();
+        }
+
+        function renderPrayers() {
+            const el = document.getElementById('prayer-list');
+            el.innerHTML = prayersList.map(p => {
+                const active = prayedIds.includes(p.id);
+                return `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-100 text-navy-900">${p.category}</span>
+                                <span class="text-[11px] text-slate-400">${p.time}</span>
+                            </div>
+                            <p class="text-sm text-slate-800 leading-relaxed">${p.text}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-600">${p.name}</span>
+                            <button onclick="togglePray(${p.id})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-navy-800 text-gold-400' : 'bg-offwhite hover:bg-gold-100 text-navy-900 border border-slate-200'}">
+                                🙏 አብሬ እጸልያለሁ (${p.count})
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== 10. BOOTSTRAP ON LOAD ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const count = Object.keys(membersRegistry).length;
+            document.getElementById('login-registry-count').innerHTML = `<i data-lucide="database" class="w-3.5 h-3.5 text-gold-600"></i> ${count} የተመዘገቡ አባላት`;
+
+            if (loggedMemberId && (loggedMemberId === 'ADMIN-2026' || membersRegistry[loggedMemberId])) {
+                enterApp();
+            }
+
+            // Auto background sync if Google Sheet URL was previously configured
+            if (localStorage.getItem('tkw_sheet_api_url')) {
+                syncFromGoogleSheet(false);
+            }
+        });
+    </script>
+</body>
+</html>
